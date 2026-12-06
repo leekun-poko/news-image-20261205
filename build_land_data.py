@@ -1,20 +1,22 @@
 """Build the compact coastline table used by the 2026-12-05 image.
 
-Reads Natural Earth 110m land polygons (downloaded separately into
+Reads Natural Earth 50m land polygons (downloaded separately into
 /tmp), simplifies every ring with Douglas-Peucker, drops Antarctica
 and specks, quantises to a half-degree grid and packs each ring into
-one string of base-36 coordinate pairs.  The output, land_data.py,
-sits beside this file in the repository and is decoded by
-picture.py at draw time.
+one string of base-36 coordinate pairs.  The 50m source and the
+smaller span cut-off keep the Japanese archipelago and the
+Indonesian islands on the map (the 110m pass dropped or thinned
+them).  The output, land_data.py, sits beside this file in the
+repository and is decoded by picture.py at draw time.
 """
 import json
 import math
 import os
 
-SRC = "/tmp/ne110.json"
+SRC = "/tmp/ne50.json"
 DST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "land_data.py")
-TOL = 0.45          # Douglas-Peucker tolerance, degrees
-MIN_SPAN = 1.2      # drop rings smaller than this in both dimensions
+TOL = 0.30          # Douglas-Peucker tolerance, degrees
+MIN_SPAN = 0.5      # drop rings smaller than this in both dimensions
 DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
 
 

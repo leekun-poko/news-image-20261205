@@ -1,14 +1,18 @@
 """Draw the one-image summary of Saturday 5 December 2026 world news.
 
-Layout, top to bottom: a navy masthead naming the day, a strip of
-the day's big numbers, a region band with story counts, three large
-scene cards for the lead stories (each with an article paragraph, a
-WHY IT MATTERS line and a verification badge), ten smaller scene
-cards in story order, the remaining 23 stories as sourced briefs,
-then a bottom band with a world map (numbered pins) beside the
-checked-and-excluded box, a UTC timeline strip and a footer.
+FINAL version.  Layout, top to bottom: a white-and-gold masthead
+naming the day (the colour scheme the person chose), a strip of
+the day's big numbers, a region band with story counts, three
+large scene cards for the lead stories (each with an article
+paragraph, a WHY IT MATTERS line and a verification badge), ten
+smaller scene cards in story order, the remaining stories as
+briefs that are complete one-line stories with a region tag and a
+source, then a bottom band with a world map (numbered pins) beside
+the checked-and-excluded box, a UTC timeline strip, a badge legend
+and a sources footer.  No sentence is ever cut with an ellipsis:
+texts are written to fit their space.
 
-The map land comes from land_data.RINGS (Natural Earth 110m,
+The map land comes from land_data.RINGS (Natural Earth 50m,
 simplified and packed by build_land_data.py); everything else is
 drawn with Pillow primitives in this file.
 """
@@ -107,8 +111,13 @@ def sc_strike(d, b):
         for wy in range(int(y1 - bh + 4), int(y1 - 5), 7):
             d.point((bx + 3, wy), fill=(255, 214, 120))
     ex, ey = x0 + w * 0.66, y0 + h * 0.34
+    for r in (20, 16):
+        d.ellipse([ex - r, ey - r, ex + r, ey + r], fill=(120, 74, 66))
     for r in (13, 9, 5):
         d.ellipse([ex - r, ey - r, ex + r, ey + r], fill=(255, 150, 60) if r > 8 else (255, 214, 120))
+    for i in range(3):
+        cx = ex - 16 + i * 10
+        d.ellipse([cx - 7, ey - h * 0.34 - i * 2, cx + 9, ey - h * 0.16], fill=(104, 96, 100))
     d.line([x0 + w * 0.16, y0 + h * 0.10, ex - 8, ey - 3], fill=(255, 190, 120), width=2)
     d.line([x0 + w * 0.30, y0 + h * 0.06, ex - 4, ey - 8], fill=(230, 230, 230), width=1)
     d.rectangle([x0, y1 - 3, x1, y1], fill=(20, 20, 26))
@@ -130,6 +139,12 @@ def sc_fire(d, b):
         cx = x0 + w * px
         d.ellipse([cx - 2, y1 - h * 0.34, cx + 2, y1 - h * 0.28], fill=(24, 24, 24))
         d.line([cx, y1 - h * 0.28, cx, y1 - h * 0.14], fill=(24, 24, 24), width=2)
+    # burnt roofline behind the flames and a water arc from the left
+    d.polygon([(x0 + w * 0.06, y1 - h * 0.14), (x0 + w * 0.30, y1 - h * 0.44),
+               (x0 + w * 0.55, y1 - h * 0.14)], fill=(40, 30, 28))
+    d.polygon([(x0 + w * 0.50, y1 - h * 0.14), (x0 + w * 0.72, y1 - h * 0.38),
+               (x0 + w * 0.94, y1 - h * 0.14)], fill=(46, 34, 30))
+    d.arc([x0 + w * 0.02, y1 - h * 0.62, x0 + w * 0.34, y1 - h * 0.10], 300, 360, fill=(190, 220, 245), width=2)
 
 
 def sc_nuclear(d, b):
@@ -143,12 +158,18 @@ def sc_nuclear(d, b):
     for i in range(3):
         cx = tx + w * 0.05 + (i - 1) * 9
         d.ellipse([cx - 8, y0 + h * 0.06 - i * 2, cx + 10, y0 + h * 0.20], fill=(226, 120, 70) if i == 1 else (150, 150, 150))
-    d.rectangle([x0 + w * 0.55, y1 - h * 0.42, x0 + w * 0.86, y1 - h * 0.12], fill=(120, 128, 138))
-    cx, cy, r = x0 + w * 0.70, y1 - h * 0.27, 8
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(250, 200, 40), width=2)
-    d.polygon([(cx, cy), (cx - r, cy - r // 2), (cx - r // 3, cy + r // 4)], fill=(250, 200, 40))
-    d.polygon([(cx, cy), (cx + r // 3, cy + r // 4), (cx + r, cy - r // 2)], fill=(250, 200, 40))
-    d.polygon([(cx, cy), (cx - r // 3, cy + r), (cx + r // 3, cy + r)], fill=(250, 200, 40))
+    # Research-centre building with lit windows and a fence; the
+    # officials' line is "no radiation risk", so no radiation
+    # trefoil is drawn (it would contradict the story).
+    d.rectangle([x0 + w * 0.52, y1 - h * 0.46, x0 + w * 0.88, y1 - h * 0.12], fill=(128, 136, 146))
+    d.rectangle([x0 + w * 0.52, y1 - h * 0.46, x0 + w * 0.88, y1 - h * 0.40], fill=(104, 112, 124))
+    for r_i in range(2):
+        for c_i in range(3):
+            wx = x0 + w * (0.56 + c_i * 0.10)
+            wy = y1 - h * (0.34 - r_i * 0.11)
+            d.rectangle([wx, wy, wx + w * 0.05, wy + h * 0.07], fill=(255, 226, 150))
+    for fx in range(int(x0 + w * 0.50), int(x0 + w * 0.92), int(w * 0.07)):
+        d.line([fx, y1 - h * 0.10, fx, y1 - h * 0.02], fill=(70, 74, 82), width=2)
 
 
 def sc_elnino(d, b):
@@ -174,11 +195,20 @@ def sc_flood(d, b):
     for i in range(14):
         rx = x0 + (i * 37) % int(w)
         d.line([rx, y0 + (i * 13) % int(h * 0.4), rx - 3, y0 + (i * 13) % int(h * 0.4) + 8], fill=(210, 226, 238))
-    for fx in (0.14, 0.44, 0.74):
+    for fx, s in ((0.10, 0.9), (0.32, 1.1), (0.55, 0.85), (0.76, 1.05), (0.93, 0.8)):
         cx, base = x0 + w * fx, y1 - h * 0.30
-        d.polygon([(cx - w * 0.11, base), (cx + w * 0.11, base), (cx, base - h * 0.30)], fill=(196, 178, 140))
-        d.line([cx, base - h * 0.30, cx, base], fill=(120, 104, 74), width=2)
+        tw_, th = w * 0.11 * s, h * 0.30 * s
+        d.polygon([(cx - tw_, base), (cx + tw_, base), (cx, base - th)], fill=(196, 178, 140))
+        d.polygon([(cx, base - th), (cx + tw_, base), (cx, base)], fill=(172, 154, 118))
+        d.line([cx, base - th, cx, base], fill=(120, 104, 74), width=2)
     d.rectangle([x0, y1 - h * 0.30, x1, y1], fill=(70, 110, 140))
+    # people wading, and aid boxes stacked at the water's edge
+    for px_ in (0.22, 0.64):
+        cx = x0 + w * px_
+        d.ellipse([cx - 2, y1 - h * 0.30, cx + 2, y1 - h * 0.24], fill=(30, 30, 34))
+        d.line([cx, y1 - h * 0.24, cx, y1 - h * 0.10], fill=(30, 30, 34), width=2)
+    d.rectangle([x0 + w * 0.84, y1 - h * 0.36, x0 + w * 0.92, y1 - h * 0.29], fill=(214, 190, 130), outline=(130, 110, 70))
+    d.rectangle([x0 + w * 0.86, y1 - h * 0.42, x0 + w * 0.92, y1 - h * 0.36], fill=(196, 172, 116), outline=(130, 110, 70))
     for row in range(2):
         yy = y1 - h * (0.22 - row * 0.10)
         for xx in range(int(x0 + 3), int(x1 - 8), 15):
@@ -226,7 +256,15 @@ def sc_tanker(d, b):
     sy = y1 - h * 0.34
     d.polygon([(x0 + w * 0.10, sy), (x0 + w * 0.78, sy), (x0 + w * 0.70, sy + h * 0.16), (x0 + w * 0.18, sy + h * 0.16)], fill=(52, 56, 62))
     d.rectangle([x0 + w * 0.16, sy - h * 0.12, x0 + w * 0.70, sy], fill=(84, 88, 94))
+    # deck cargo: three tank domes and a pipe run
+    for dx in (0.24, 0.38, 0.52):
+        d.pieslice([x0 + w * dx, sy - h * 0.20, x0 + w * (dx + 0.11), sy - h * 0.02], 180, 360, fill=(120, 124, 130))
+    d.line([x0 + w * 0.18, sy - h * 0.10, x0 + w * 0.68, sy - h * 0.10], fill=(200, 204, 208), width=2)
     d.rectangle([x0 + w * 0.60, sy - h * 0.26, x0 + w * 0.70, sy - h * 0.12], fill=(210, 214, 218))
+    # a small escort vessel astern
+    ey = y1 - h * 0.22
+    d.polygon([(x0 + w * 0.82, ey), (x0 + w * 0.97, ey), (x0 + w * 0.94, ey + h * 0.08), (x0 + w * 0.85, ey + h * 0.08)], fill=(70, 76, 84))
+    d.rectangle([x0 + w * 0.87, ey - h * 0.07, x0 + w * 0.93, ey], fill=(150, 154, 160))
     d.polygon([(x0 + w * 0.80, sy + h * 0.02), (x0 + w * 0.94, sy + h * 0.02), (x0 + w * 0.90, sy + h * 0.12), (x0 + w * 0.82, sy + h * 0.12)], fill=(240, 150, 50))
     d.line([x0 + w * 0.74, sy - h * 0.02, x0 + w * 0.83, sy + h * 0.02], fill=(255, 255, 255), width=2)
     for row in range(2):
@@ -316,8 +354,158 @@ def sc_church(d, b):
         d.line([x0 + w * 0.70, yy, x0 + w * 0.86, yy], fill=(120, 116, 100), width=2)
 
 
-SCENES = [sc_strike, sc_fire, sc_nuclear, sc_elnino, sc_flood, sc_train,
-          sc_bank, sc_tanker, sc_kennedy, sc_chip, sc_rings, sc_bars, sc_church]
+def sc_tunnel(d, b):
+    scene_base(d, b, (40, 42, 52), (70, 66, 60))
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    d.pieslice([x0 + w * 0.08, y0 + h * 0.06, x0 + w * 0.92, y0 + h * 1.1], 180, 360, fill=(16, 16, 20))
+    d.rectangle([x0 + w * 0.08, y0 + h * 0.55, x0 + w * 0.92, y1], fill=(16, 16, 20))
+    for i in range(4):
+        lx = x0 + w * (0.24 + i * 0.17)
+        d.ellipse([lx - 3, y0 + h * 0.16, lx + 3, y0 + h * 0.24], fill=(255, 240, 190))
+    tx, ty = x0 + w * 0.34, y1 - h * 0.34
+    d.polygon([(tx + w * 0.04, ty + h * 0.05), (x0 + w * 0.06, y1 - h * 0.06),
+               (x0 + w * 0.06, y1 - h * 0.16)], fill=(120, 110, 84))
+    d.polygon([(tx + w * 0.26, ty + h * 0.05), (x1 - w * 0.05, y1 - h * 0.06),
+               (x1 - w * 0.05, y1 - h * 0.16)], fill=(120, 110, 84))
+    d.rectangle([tx, ty, tx + w * 0.30, ty + h * 0.16], fill=(150, 60, 40))
+    d.rectangle([tx + w * 0.02, ty + h * 0.03, tx + w * 0.10, ty + h * 0.10], fill=(255, 220, 150))
+    for fx in (0.40, 0.52, 0.62):
+        cx, base = x0 + w * fx, ty + 2
+        for r, c in ((9, (214, 84, 30)), (6, (240, 130, 40)), (3, (255, 196, 84))):
+            d.polygon([(cx - r, base), (cx + r, base), (cx, base - r * 2.4)], fill=c)
+    d.rectangle([x0, y1 - h * 0.10, x1, y1], fill=(30, 30, 34))
+    d.line([x0 + w * 0.1, y1 - h * 0.05, x0 + w * 0.9, y1 - h * 0.05], fill=(250, 200, 60), width=2)
+
+
+def sc_mine(d, b):
+    scene_base(d, b, (196, 168, 128), (226, 200, 160))
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    d.ellipse([x0 + w * 0.84, y0 + h * 0.04, x0 + w * 0.94, y0 + h * 0.18], fill=(255, 220, 140))
+    hx = x0 + w * 0.10
+    d.line([hx, y1 - h * 0.16, hx, y0 + h * 0.14], fill=(90, 74, 54), width=3)
+    d.line([hx + w * 0.20, y1 - h * 0.16, hx + w * 0.20, y0 + h * 0.14], fill=(90, 74, 54), width=3)
+    d.line([hx, y0 + h * 0.14, hx + w * 0.20, y0 + h * 0.14], fill=(90, 74, 54), width=3)
+    d.line([hx, y0 + h * 0.14, hx + w * 0.20, y1 - h * 0.16], fill=(90, 74, 54), width=1)
+    d.line([hx + w * 0.20, y0 + h * 0.14, hx, y1 - h * 0.16], fill=(90, 74, 54), width=1)
+    d.ellipse([hx + w * 0.05, y0 + h * 0.20, hx + w * 0.15, y0 + h * 0.34], outline=(90, 74, 54), width=2)
+    # conveyor from the headframe to the ore hill
+    d.line([hx + w * 0.20, y0 + h * 0.30, x0 + w * 0.62, y0 + h * 0.52], fill=(70, 58, 42), width=3)
+    d.polygon([(x0 + w * 0.46, y1 - h * 0.16), (x0 + w * 0.64, y0 + h * 0.40), (x0 + w * 0.84, y1 - h * 0.16)], fill=(168, 138, 96))
+    d.polygon([(x0 + w * 0.56, y1 - h * 0.16), (x0 + w * 0.64, y0 + h * 0.40), (x0 + w * 0.74, y1 - h * 0.16)], fill=(140, 112, 74))
+    # haul truck with an ore load
+    tx, ty = x0 + w * 0.30, y1 - h * 0.30
+    d.polygon([(tx, ty), (tx + w * 0.13, ty), (tx + w * 0.11, ty + h * 0.10), (tx + w * 0.02, ty + h * 0.10)], fill=(120, 96, 60))
+    d.rectangle([tx + w * 0.115, ty + h * 0.02, tx + w * 0.155, ty + h * 0.12], fill=(240, 170, 40))
+    d.rectangle([tx, ty + h * 0.10, tx + w * 0.155, ty + h * 0.14], fill=(90, 74, 54))
+    for wx in (tx + w * 0.025, tx + w * 0.12):
+        d.ellipse([wx, ty + h * 0.13, wx + w * 0.035, ty + h * 0.22], fill=(40, 36, 30))
+    # crates and a drum by the fence
+    d.rectangle([x0 + w * 0.88, y1 - h * 0.28, x0 + w * 0.94, y1 - h * 0.16], fill=(150, 116, 70), outline=(100, 78, 46))
+    d.rectangle([x0 + w * 0.945, y1 - h * 0.25, x0 + w * 0.97, y1 - h * 0.16], fill=(90, 110, 140))
+    d.rectangle([x0, y1 - h * 0.16, x1, y1], fill=(120, 96, 64))
+    for fx in range(int(x0 + 6), int(x1 - 6), 12):
+        d.line([fx, y1 - h * 0.16, fx, y1 - h * 0.05], fill=(80, 64, 44), width=2)
+
+
+def sc_jet(d, b):
+    scene_base(d, b, (52, 110, 168), (150, 190, 220))
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    jx, jy = x0 + w * 0.16, y0 + h * 0.52
+    d.polygon([(jx, jy), (jx + w * 0.30, jy - h * 0.10), (jx + w * 0.40, jy + h * 0.02),
+               (jx + w * 0.28, jy + h * 0.08), (jx + w * 0.06, jy + h * 0.10)], fill=(70, 78, 88))
+    d.polygon([(jx + w * 0.10, jy + h * 0.02), (jx + w * 0.02, jy - h * 0.16), (jx + w * 0.16, jy - h * 0.04)], fill=(58, 66, 76))
+    d.line([jx + w * 0.40, jy, x1 - w * 0.06, jy - h * 0.30], fill=(240, 240, 240), width=1)
+    px, py = x0 + w * 0.68, y0 + h * 0.30
+    d.pieslice([px - 12, py - 8, px + 12, py + 8], 180, 360, fill=(240, 130, 40))
+    d.line([px - 10, py, px, py + h * 0.22], fill=(240, 240, 240), width=1)
+    d.line([px + 10, py, px, py + h * 0.22], fill=(240, 240, 240), width=1)
+    d.ellipse([px - 2, py + h * 0.22, px + 2, py + h * 0.28], fill=(40, 44, 52))
+    # a second, distant jet silhouette and the strait's far shore
+    sx, sy = x0 + w * 0.80, y0 + h * 0.16
+    d.polygon([(sx, sy), (sx + w * 0.12, sy - h * 0.05), (sx + w * 0.16, sy + h * 0.01),
+               (sx + w * 0.11, sy + h * 0.05), (sx + w * 0.02, sy + h * 0.05)], fill=(96, 130, 168))
+    d.rectangle([x0, y1 - h * 0.18, x1, y1], fill=(40, 96, 150))
+    for xx in range(int(x0 + 3), int(x1 - 8), 15):
+        d.arc([xx, y1 - h * 0.14, xx + 13, y1 - h * 0.04], 0, 180, fill=(220, 240, 250), width=2)
+    d.polygon([(x0, y1 - h * 0.18), (x0 + w * 0.30, y1 - h * 0.26), (x0 + w * 0.55, y1 - h * 0.18)], fill=(150, 170, 140))
+
+
+def sc_plunge(d, b):
+    scene_base(d, b, (24, 28, 40), (40, 44, 58))
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    for gx in range(int(x0 + 8), int(x1 - 4), 18):
+        d.line([gx, y0 + 4, gx, y1 - 4], fill=(60, 66, 80), width=1)
+    pts = [(x0 + w * 0.08, y0 + h * 0.22), (x0 + w * 0.30, y0 + h * 0.30),
+           (x0 + w * 0.48, y0 + h * 0.26), (x0 + w * 0.66, y0 + h * 0.52),
+           (x0 + w * 0.82, y0 + h * 0.66), (x0 + w * 0.94, y0 + h * 0.82)]
+    d.polygon(pts + [(x0 + w * 0.94, y1 - 3), (x0 + w * 0.08, y1 - 3)], fill=(96, 40, 44))
+    d.line(pts, fill=(255, 90, 80), width=3)
+    d.polygon([(x0 + w * 0.94, y0 + h * 0.82), (x0 + w * 0.86, y0 + h * 0.80), (x0 + w * 0.92, y0 + h * 0.70)], fill=(255, 90, 80))
+    for i, cxr in enumerate((0.16, 0.34, 0.52, 0.70, 0.88)):
+        cx = x0 + w * cxr
+        top = y0 + h * (0.26 + i * 0.11)
+        cw = max(3, int(w * 0.028))
+        d.line([cx, top - h * 0.07, cx, top + h * 0.20], fill=(255, 120, 100), width=1)
+        d.rectangle([cx - cw // 2, top, cx + cw // 2, top + h * 0.15], fill=(255, 120, 100))
+    d.text((x0 + w * 0.06, y0 + h * 0.62), "-2.37%", font=bold(int(h * 0.20)), fill=(255, 214, 90))
+
+
+def sc_base(d, b):
+    scene_base(d, b, (120, 140, 168), (168, 178, 190))
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    # road into the gate
+    d.polygon([(x0 + w * 0.38, y1), (x0 + w * 0.62, y1), (x0 + w * 0.54, y1 - h * 0.30), (x0 + w * 0.46, y1 - h * 0.30)], fill=(96, 94, 88))
+    d.line([x0 + w * 0.50, y1, x0 + w * 0.50, y1 - h * 0.30], fill=(240, 220, 150), width=1)
+    # gate: two pillars, a lintel and bars
+    d.rectangle([x0 + w * 0.06, y1 - h * 0.30, x0 + w * 0.94, y1 - h * 0.24], fill=(90, 84, 76))
+    for gx in range(int(x0 + w * 0.10), int(x0 + w * 0.92), int(w * 0.10)):
+        d.line([gx, y1 - h * 0.52, gx, y1 - h * 0.24], fill=(70, 66, 60), width=3)
+    d.line([x0 + w * 0.06, y1 - h * 0.52, x0 + w * 0.94, y1 - h * 0.52], fill=(70, 66, 60), width=3)
+    d.rectangle([x0 + w * 0.04, y1 - h * 0.62, x0 + w * 0.13, y1 - h * 0.20], fill=(104, 98, 88))
+    d.rectangle([x0 + w * 0.87, y1 - h * 0.62, x0 + w * 0.96, y1 - h * 0.20], fill=(104, 98, 88))
+    d.rectangle([x0 + w * 0.04, y1 - h * 0.70, x0 + w * 0.96, y1 - h * 0.60], fill=(84, 78, 68))
+    # flag on a pole behind the gate, at half-mast height
+    fx = x0 + w * 0.50
+    d.line([fx, y1 - h * 0.24, fx, y0 + h * 0.04], fill=(60, 60, 64), width=2)
+    fw, fh = w * 0.26, h * 0.20
+    fy = y0 + h * 0.16
+    d.rectangle([fx, fy, fx + fw, fy + fh], fill=(150, 40, 50))
+    for stripe in range(3):
+        yy = fy + fh * (stripe * 2 + 1) / 6
+        d.rectangle([fx, yy - 1, fx + fw, yy + 1], fill=(240, 240, 240))
+    d.rectangle([fx, fy, fx + fw * 0.42, fy + fh * 0.55], fill=(40, 50, 110))
+    # low sun
+    d.ellipse([x0 + w * 0.06, y0 + h * 0.06, x0 + w * 0.13, y0 + h * 0.20], fill=(255, 226, 150))
+
+
+def sc_village(d, b):
+    scene_base(d, b, (226, 176, 120), (240, 208, 160))
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    d.ellipse([x0 + w * 0.78, y0 + h * 0.06, x0 + w * 0.92, y0 + h * 0.26], fill=(255, 214, 130))
+    for cxr, s in ((0.24, 1.0), (0.52, 0.8), (0.74, 0.62)):
+        cx, base = x0 + w * cxr, y1 - h * 0.14
+        hw, hh = w * 0.13 * s, h * 0.34 * s
+        d.rectangle([cx - hw / 2, base - hh * 0.55, cx + hw / 2, base], fill=(196, 164, 120))
+        d.polygon([(cx - hw * 0.72, base - hh * 0.52), (cx + hw * 0.72, base - hh * 0.52),
+                   (cx, base - hh * 1.05)], fill=(140, 100, 58))
+        d.rectangle([cx - hw * 0.14, base - hh * 0.34, cx + hw * 0.14, base], fill=(90, 66, 40))
+    d.rectangle([x0, y1 - h * 0.14, x1, y1], fill=(168, 132, 84))
+    for gx in range(int(x0 + 4), int(x1 - 4), 11):
+        d.line([gx, y1 - h * 0.06, gx + 5, y1 - h * 0.10], fill=(120, 150, 70), width=2)
+    # smoke over the far hut: the attack's aftermath
+    for i in range(3):
+        cx = x0 + w * 0.76 + i * 3
+        d.ellipse([cx - 6, y0 + h * (0.30 - i * 0.07), cx + 8, y0 + h * (0.44 - i * 0.07)], fill=(150, 146, 140))
+
+
+SCENES = [sc_strike, sc_tunnel, sc_mine, sc_fire, sc_nuclear, sc_jet,
+          sc_flood, sc_elnino, sc_village, sc_plunge, sc_base, sc_tanker, sc_train]
 
 
 # ---------------------------------------------------------------- layout
@@ -328,16 +516,23 @@ def card_frame(d, box):
 def lead_card(d, num, y):
     n, region, head, detail, src = BY_NUM[num]
     x0, x1 = 14, 1010
-    card_frame(d, [x0, y, x1, y + 68])
-    SCENES[num - 1](d, [x0 + 6, y + 6, x0 + 150, y + 62])
+    card_frame(d, [x0, y, x1, y + 76])
+    SCENES[num - 1](d, [x0 + 6, y + 6, x0 + 150, y + 70])
     tx = x0 + 162
     d.text((tx, y + 5), f"{num}. {head}", font=bold(15), fill=INK)
-    d.text((tx + d.textlength(f"{num}. {head}", font=bold(15)) + 8, y + 8),
-           region, font=bold(8), fill=REGION_COLORS[region])
-    yy = draw_wrapped(d, (tx, y + 24), detail, regular(10), (52, 58, 66), x1 - tx - 10, 12, max_lines=2)
-    d.text((tx, y + 50), "WHY IT MATTERS: " + WHY[num], font=bold(9), fill=(150, 90, 10))
-    bw = badge(d, x1 - 92, y + 50, BADGES[num])
-    d.text((x1 - 98 - d.textlength(src, font=regular(8)), y + 52), src, font=regular(8), fill=MUTED)
+    # Region tag as a filled chip in the band's exact colour with
+    # white text - coloured 8px text antialiases into a different
+    # apparent hue, a chip cannot drift.
+    gx = tx + d.textlength(f"{num}. {head}", font=bold(15)) + 8
+    gw = d.textlength(region, font=bold(8)) + 8
+    d.rounded_rectangle([gx, y + 6, gx + gw, y + 18], 3, fill=REGION_COLORS[region])
+    d.text((gx + 4, y + 8), region, font=bold(8), fill=(255, 255, 255))
+    # Three lines for the whole-picture framing (rule: never cut a
+    # sentence with an ellipsis; the texts are written to fit).
+    draw_wrapped(d, (tx, y + 23), detail, regular(10), (52, 58, 66), x1 - tx - 10, 12)
+    d.text((tx, y + 61), "WHY IT MATTERS: " + WHY[num], font=bold(9), fill=(150, 90, 10))
+    badge(d, x1 - 92, y + 61, BADGES[num])
+    d.text((x1 - 98 - d.textlength(src, font=regular(8)), y + 63), src, font=regular(8), fill=MUTED)
 
 
 def mid_card(d, num, x, y, w):
@@ -359,6 +554,8 @@ def project(lon, lat, box):
 
 
 def draw_map(d, box):
+    import math
+
     x0, y0, x1, y1 = box
     d.rectangle(box, fill=SEA, outline=LINE)
     digits = "0123456789abcdefghijklmnopqrstuvwxyz"
@@ -371,64 +568,123 @@ def draw_map(d, box):
             lat = 85.0 - gy / 2.0
             pts.append(project(lon, lat, box))
         if len(pts) >= 3:
-            d.polygon(pts, fill=LAND, outline=(178, 168, 138))
-    placed = []
-    order = list(range(1, 14)) + list(range(14, 37))
-    for num in order:
+            d.polygon(pts, fill=LAND, outline=(168, 156, 120))
+
+    # Placement first, drawing second: every pin gets a numbered
+    # disc; a disc may step aside along a leader line when its home
+    # point is crowded, but discs are drawn last, opaque, so no
+    # marker or line can ever sit on top of a number.
+    placed = []          # (x, y, r) of discs already placed
+    spots = {}           # num -> (cx, cy, lx, ly, r, big)
+    for num in range(1, len(PINS) + 1):
         lon, lat, _place = PINS[num]
         cx, cy = project(lon, lat, box)
         big = num <= 13
-        r = 9 if big else 5
-        lx, ly = cx, cy
-        for rad in (0, 12, 20, 30, 42):
-            done = False
-            for ang in range(0, 360, 45):
-                import math
+        r = 9 if big else 7
+        best = None
+        for rad in (0, 11, 17, 24, 33, 44, 58):
+            for ang in range(0, 360, 30):
                 nx = cx + rad * math.cos(math.radians(ang))
-                ny = cy + rad * math.sin(math.radians(ang)) * 0.7
-                if any(abs(nx - px) < (r + pr) and abs(ny - py) < (r + pr) for px, py, pr in placed):
+                ny = cy + rad * math.sin(math.radians(ang)) * 0.72
+                if not (x0 + r <= nx <= x1 - r and y0 + r <= ny <= y1 - r):
                     continue
-                lx, ly, done = nx, ny, True
+                hits = sum(1 for px, py, pr in placed
+                           if abs(nx - px) < (r + pr + 1) and abs(ny - py) < (r + pr + 1))
+                score = (hits, rad)
+                if best is None or score < best[0]:
+                    best = (score, nx, ny)
+                if hits == 0 and rad > 0:
+                    break
+            if best and best[0][0] == 0:
                 break
-            if done:
-                break
+        _score, lx, ly = best
+        spots[num] = (cx, cy, lx, ly, r, big)
+        placed.append((lx, ly, r))
+    # Exact points first (under everything), then discs, then -
+    # for displaced discs - a leader segment drawn from the point
+    # to the disc's edge, so the eye can always pair a disc with
+    # its point even when the segment is short.  The segment stops
+    # at the disc edge, so it never crosses a number.
+    for num, (cx, cy, lx, ly, r, big) in spots.items():
+        d.ellipse([cx - 1.5, cy - 1.5, cx + 1.5, cy + 1.5], fill=(150, 40, 30))
+    for want_big in (False, True):
+        for num, (cx, cy, lx, ly, r, big) in spots.items():
+            if big != want_big:
+                continue
+            d.ellipse([lx - r, ly - r, lx + r, ly + r],
+                      fill=NAVY if big else (88, 94, 102),
+                      outline=(255, 214, 90) if big else (235, 235, 235),
+                      width=2 if big else 1)
+    for num, (cx, cy, lx, ly, r, big) in spots.items():
         if (lx, ly) != (cx, cy):
-            d.line([cx, cy, lx, ly], fill=(120, 90, 20), width=1)
-        d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=(190, 30, 30))
-        d.ellipse([lx - r, ly - r, lx + r, ly + r], fill=NAVY if big else (90, 96, 104),
-                  outline=(255, 214, 90) if big else (230, 230, 230), width=2 if big else 1)
+            import math as _m
+            dist = _m.hypot(lx - cx, ly - cy)
+            if dist > r + 2:
+                ex = lx - (lx - cx) / dist * (r + 1)
+                ey = ly - (ly - cy) / dist * (r + 1)
+                d.line([cx, cy, ex, ey], fill=(120, 90, 20), width=1)
+            # Ring the point only when no disc covers it - a point
+            # that sits under another story's disc (same city) is
+            # already marked by that disc, and drawing on top of a
+            # number is exactly what this layout must never do.
+            covered = any(_m.hypot(cx - ox, cy - oy) < orr
+                          for _n, (ox, oy, _lx, _ly, orr, _b) in
+                          ((n2, (s2[2], s2[3], s2[0], s2[1], s2[4], s2[5])) for n2, s2 in spots.items()))
+            if not covered:
+                d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], outline=(255, 255, 255), width=1)
+                d.ellipse([cx - 1.5, cy - 1.5, cx + 1.5, cy + 1.5], fill=(190, 30, 30))
+    for num, (cx, cy, lx, ly, r, big) in spots.items():
         label = str(num)
-        f = bold(9 if big else 6)
+        f = bold(9 if big else 7)
         tw = d.textlength(label, font=f)
-        d.text((lx - tw / 2, ly - (5 if big else 3)), label, font=f, fill=(255, 255, 255))
-        placed.append((lx, ly, r + 2))
+        d.text((lx - tw / 2, ly - (5 if big else 4)), label, font=f, fill=(255, 255, 255))
+    # Pin legend, bottom-left inside the map.
+    ly0 = y1 - 15
+    d.rectangle([x0 + 4, ly0, x0 + 404, y1 - 3], fill=(247, 243, 234))
+    d.ellipse([x0 + 9, ly0 + 3, x0 + 17, ly0 + 11], fill=NAVY)
+    d.text((x0 + 21, ly0 + 3), "scene cards 1-13", font=regular(7), fill=INK)
+    d.ellipse([x0 + 109, ly0 + 3, x0 + 117, ly0 + 11], fill=(88, 94, 102))
+    d.text((x0 + 121, ly0 + 3), "briefs 14-32", font=regular(7), fill=INK)
+    d.ellipse([x0 + 189, ly0 + 5, x0 + 195, ly0 + 11], fill=(190, 30, 30))
+    d.text((x0 + 199, ly0 + 3), "red dot = exact place; line = its card", font=regular(7), fill=INK)
+
+
+REGION_SHORT = {
+    "EUROPE": "EU", "MIDDLE EAST": "ME", "AMERICAS": "AM",
+    "ASIA-PACIFIC": "ASIA", "AFRICA": "AF", "WORLD": "WORLD",
+}
+
+BADGE_LEGEND = ("BADGE KEY — CONFIRMED: 2+ outlets reporting independently (one agency's copies count as one) · "
+                "OFFICIAL: an authority's or a party's own statement, whoever carries it · "
+                "CLAIM: unverified claim · REPORTED: one outlet · DATA: official data release · "
+                "TODAY: scheduled today")
 
 
 def main():
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
 
-    # masthead
-    d.rectangle([0, 0, W, 62], fill=NAVY)
-    d.text((18, 12), "THE WORLD IN ONE DAY", font=serif(36), fill=(255, 255, 255))
-    d.text((1010, 8), "SATURDAY", font=bold(15), fill=GOLD, anchor="ra")
-    d.text((1010, 28), "5 DECEMBER 2026", font=bold(20), fill=(255, 255, 255), anchor="ra")
-    d.rectangle([0, 62, W, 80], fill=GOLD)
-    d.text((18, 66), "36 STORIES · 6 REGIONS · EVERY STORY SOURCED AND DATE-CHECKED",
+    # masthead: white x gold (the person's decision)
+    d.rectangle([0, 0, W, 56], fill=(255, 255, 255))
+    d.text((18, 10), "THE WORLD IN ONE DAY", font=serif(36), fill=NAVY)
+    d.text((1010, 6), "SATURDAY", font=bold(14), fill=(168, 124, 26), anchor="ra")
+    d.text((1010, 24), "5 DECEMBER 2026", font=bold(20), fill=NAVY, anchor="ra")
+    d.rectangle([0, 56, W, 74], fill=GOLD)
+    d.text((18, 59), f"{len(STORIES)} STORIES · 6 REGIONS · EVERY STORY SOURCED AND DATE-CHECKED",
            font=bold(12), fill=NAVY)
-    d.text((1010, 66), "ONE IMAGE · THE WHOLE DAY", font=bold(12), fill=NAVY, anchor="ra")
+    d.text((1010, 59), "ONE IMAGE · THE WHOLE DAY", font=bold(12), fill=NAVY, anchor="ra")
 
     # big numbers
-    y = 88
+    y = 82
     d.text((16, y + 8), "THE DAY\nIN NUMBERS", font=bold(10), fill=NAVY)
     x = 96
     for value, caption in BIG_NUMBERS:
-        d.text((x, y), value, font=serif(30), fill=(150, 26, 30))
-        draw_wrapped(d, (x, y + 34), caption, regular(8), MUTED, 132, 10, max_lines=2)
+        d.text((x, y), value, font=serif(28), fill=(150, 26, 30))
+        draw_wrapped(d, (x, y + 32), caption, regular(8), MUTED, 132, 10, max_lines=2)
         x += 152
 
     # region band
-    y = 146
+    y = 138
     counts = {}
     for s in STORIES:
         counts[s[1]] = counts.get(s[1], 0) + 1
@@ -441,59 +697,78 @@ def main():
         x += tw + 24
 
     # lead cards
-    y = 172
+    y = 164
     for num in (1, 2, 3):
         lead_card(d, num, y)
-        y += 74
+        y += 80
 
     # mid cards: 4-13, two rows of five
-    y = 400
+    y = 408
     for row in range(2):
         for col in range(5):
             num = 4 + row * 5 + col
             mid_card(d, num, 14 + col * 200, y, 192)
         y += 94
 
-    # briefs 14-36: three columns
-    y = 592
+    # briefs 14-31: two columns; each brief is a complete story
+    # with a region tag and its source (no headline fragments).
+    # Two wrapped lines per brief, so the row pitch is 21px.
+    y = 598
     d.text((14, y), "THE REST OF THE DAY — IN BRIEF", font=bold(12), fill=NAVY)
     y += 18
-    col_w = 332
-    for i, num in enumerate(range(14, 37)):
-        col, row = divmod(i, 8)
+    briefs = list(range(14, len(STORIES) + 1))
+    col_w = 498
+    rows = (len(briefs) + 1) // 2
+    for i, num in enumerate(briefs):
+        col, row = divmod(i, rows)
         bx = 14 + col * col_w
-        by = y + row * 20
+        by = y + row * 18
         n, region, head, detail, src = BY_NUM[num]
         d.text((bx, by), f"{num}.", font=bold(9), fill=REGION_COLORS[region])
-        draw_wrapped(d, (bx + 22, by), head + f"  ({src})", regular(8), (52, 58, 66),
-                     col_w - 26, 10, max_lines=2)
+        tag = REGION_SHORT[region]
+        d.text((bx + 24, by + 1), tag, font=bold(7), fill=REGION_COLORS[region])
+        draw_wrapped(d, (bx + 58, by), f"{head}. {detail} ({src})",
+                     regular(8), (52, 58, 66), col_w - 62, 10, max_lines=2)
 
     # map + excluded
-    y = 778
-    draw_map(d, [14, y, 742, y + 168])
-    d.text((18, y + 4), "WHERE IT HAPPENED — PINS 1-36", font=bold(9), fill=NAVY)
-    ex = [754, y, 1010, y + 168]
+    y = 814
+    draw_map(d, [14, y, 742, y + 136])
+    d.text((18, y + 4), f"WHERE IT HAPPENED — PINS 1-{len(PINS)}", font=bold(9), fill=NAVY)
+    ex = [754, y, 1010, y + 136]
     d.rounded_rectangle(ex, 4, fill=(255, 250, 232), outline=GOLD, width=1)
     d.text((764, y + 6), "CHECKED & LEFT OUT", font=bold(10), fill=(150, 90, 10))
     yy = y + 22
     for item in EXCLUDED:
         yy = draw_wrapped(d, (764, yy), "· " + item, regular(8), (70, 64, 44), 236, 10) + 3
     draw_wrapped(d, (764, yy + 2),
-                 "Date discipline: every story above was reported on 5 Dec 2026, or first surfaced in that day's cycle.",
+                 "Date discipline: every story above was reported in the 5 Dec 2026 cycle. Where an event began earlier, the card says so and leads with the 5 Dec development.",
                  bold(8), (150, 90, 10), 236, 10)
 
-    # timeline
-    y = 954
+    # timeline - positions proportional to the actual hour, so a
+    # 4-hour gap looks four times a 1-hour gap; labels alternate
+    # rows where the hours crowd together.
+    y = 952
     d.line([24, y + 8, 1000, y + 8], fill=LINE, width=2)
+    seen_hours = {}
     for i, (hh, label) in enumerate(TIMELINE):
-        cx = 40 + i * 136
+        hour = int(hh.rstrip("Z"))
+        # Two slots can share an hour (17Z twice): offset the
+        # second dot slightly so both stay visible; the hour
+        # label is printed for each.
+        n_seen = seen_hours.get(hour, 0)
+        seen_hours[hour] = n_seen + 1
+        cx = 34 + (hour + (0.45 if n_seen else 0.0)) / 19.0 * (994 - 34)
         d.ellipse([cx - 3, y + 5, cx + 3, y + 11], fill=NAVY)
-        d.text((cx, y + 14), hh, font=bold(8), fill=NAVY, anchor="ma")
+        d.text((cx, y + 13), hh, font=bold(8), fill=NAVY, anchor="ma")
         lx = min(max(cx - 62, 6), W - 130)
-        draw_wrapped(d, (lx, y + 26), label, regular(7), MUTED, 124, 9, max_lines=2)
+        ly = y + 24 if i % 2 == 0 else y + 33
+        draw_wrapped(d, (lx, ly), label, regular(7), MUTED, 124, 9, max_lines=1)
 
-    d.text((14, 1006), "Sources checked 5 Dec 2026: Reuters · AP · AFP · UN News · WMO · Al Jazeera · NHK · Japan Times · Jagran · Manila Times",
+    d.text((14, 996), BADGE_LEGEND, font=regular(7), fill=(90, 84, 60))
+    d.text((14, 1010), "Sources checked across the 5 Dec 2026 cycle: Reuters · AP · AFP · BBC · UN News · WMO · Al Jazeera · NHK · Japan Times · Manila Times · Jagran · World News With Wisdom · Horizon · ASAS Press",
            font=regular(8), fill=MUTED)
+    d.text((1010, 1012), "Scenes are editorial illustrations, not photographs",
+           font=regular(7), fill=MUTED, anchor="ra")
     img.save("entry.png")
     print("wrote entry.png")
 

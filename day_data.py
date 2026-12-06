@@ -1,143 +1,147 @@
-"""The day's stories: Saturday 5 December 2026 (v1 set).
+"""The day's stories: Saturday 5 December 2026 (FINAL set, rev.5).
 
-Every entry was reported on 5 December 2026, or first surfaced in
-that day's news cycle in at least one time zone.  Stories 1-13 carry
-a scene, an article paragraph and a verification badge; stories
-14-36 run as sourced briefs.  `src` names the outlet(s) the item
-was checked against during research on the morning of 5 December
-(JST).  The set is refreshed once the day has ended everywhere.
+Refreshed from the full 5 December cycle, then revised through
+four gate-11 audit rounds.  The standing rules, as finalised in
+round 4: every story was reported in the 5 Dec cycle, and where
+an event began earlier the card says so and leads with the
+5 Dec development; badges follow the fixed definitions
+(CONFIRMED = two or more named outlets reporting with their
+own reporting; OFFICIAL = the news itself is an authority's or
+a party's figure or statement, with that authority named in
+the source line; REPORTED = a single outlet; DATA = official
+statistics or a data release).  The per-story evidence is in
+the audit sheet in the work folder.  Numbers cross-checked
+before drawing.
 """
 
 # (number, region, headline, detail, source)
 STORIES = [
-    (1, "EUROPE", "Russian strikes kill 25 in Kyiv; German embassy damaged",
-     "Russian airstrikes on Kyiv killed twenty-five people and damaged the German embassy building in the city centre, in the heaviest attack of a week that has hammered the capital's power grid and bridges. Mayor Vitali Klitschko declared Friday a day of mourning, with flags at half mast, and said the city 'will not be broken' by the winter assault.",
-     "Jagran / Reuters"),
-    (2, "ASIA-PACIFIC", "Papua riots kill 62 in Indonesia; 11,000 evacuated",
+    (1, "EUROPE", "Russian strikes across Ukraine kill at least 12; Kaniv dam hit",
+     "Russia attacked across Ukraine with 123 drones and 25 cruise missiles overnight; ballistic missiles hit Kyiv and Kaniv, where the hydroelectric dam across the Dnipro was a primary target and its roadway was closed to traffic. At least 12 people were killed across the country, Ukrainian officials said, with deaths reported in Kyiv, the Kharkiv region, Zaporizhzhia and Rivne. In the capital, Mayor Klitschko had declared a day of mourning after a week of strikes, and said the city of three million 'will not be broken'.",
+     "Reuters / Jagran"),
+    (2, "ASIA-PACIFIC", "China confirms 26 dead in Fujian tunnel fire",
+     "Chinese officials confirmed on Saturday that 26 people died when a semi-trailer caught fire inside a highway tunnel in Fujian province on Friday evening. The blaze had trapped vehicles inside the tunnel, and rescuers worked through the night before the toll was confirmed.",
+     "BBC / Chinese officials"),
+    (3, "ASIA-PACIFIC", "Reko Diq mine siege in Pakistan ends: 8 hostages, 7 gunmen dead",
+     "The siege at the Reko Diq copper-gold mine in Balochistan ended with eight hostages and all seven gunmen dead, the day's evening wrap reported. The dead hostages included one Australian, two South Africans and five Pakistanis; one soldier also died, and about 1,000 staff were evacuated from the Barrick-operated site. Separatist fighters had seized some 30 hostages in the attack.",
+     "BBC / World News With Wisdom"),
+    (4, "ASIA-PACIFIC", "Papua riots kill at least 62 in Indonesia; 11,000 evacuated",
      "Riots across Indonesia's Papua region have killed at least 62 people, police said, with 69 injured and more than 11,000 residents evacuated. The town of Wamena recorded 39 of the deaths. The unrest followed an attack on a Papuan student dormitory in Kendari and false online reports that fuelled anger across the region.",
-     "Al Jazeera / NHK / Reuters"),
-    (3, "EUROPE", "Blast at Russia's Sarov nuclear centre kills 5",
+     "Police via Al Jazeera / NHK"),
+    (5, "EUROPE", "Blast at Russia's Sarov nuclear centre kills 5",
      "An explosion and fire at Russia's largest nuclear research centre, in the closed city of Sarov, killed five personnel, authorities said. Officials insisted there was no radiation risk to the environment, and an investigation into the munitions blast was under way.",
-     "AFP / Jagran"),
-    (4, "WORLD", "Strongest El Niño on record: Pacific running +3.7°C",
-     "The UN weather agency says the current El Niño is the strongest since modern records began in 1950, with central Pacific sea temperatures forecast to average 3.7 degrees Celsius above normal in December. There is a near-100 percent chance it lasts through March, and 2027 is expected to be even warmer than 2026.",
-     "WMO / UN News"),
-    (5, "MIDDLE EAST", "Gaza floods claim a child's life; thousands of tents damaged",
-     "Winter storms flooded Gaza's displacement camps, killing a five-year-old child and damaging thousands of shelters, the UN said, with more than 20,000 tents reported damaged in the rains. Secretary-General Antonio Guterres urged Israel to swiftly remove all obstacles to humanitarian relief entering the Strip.",
+     "Sarov authorities via AFP"),
+    (6, "MIDDLE EAST", "US F-16 lost near Hormuz; pilot rescued, friendly fire probed",
+     "A US Air Force F-16 crashed near the Strait of Hormuz on Friday and its pilot was rescued in good condition, US officials said. Investigators are examining whether friendly fire brought the jet down; a missile has not been ruled out. Iran's Revolutionary Guard separately claimed five tankers were hit near Hormuz, a claim not verified.",
+     "Japan Times / BBC via Horizon"),
+    (7, "MIDDLE EAST", "Gaza floods claim a child's life; thousands of tents damaged",
+     "Winter storms flooded Gaza's displacement camps, killing a five-year-old child and damaging thousands of shelters, the UN reported on the day, with the running total of tents reported damaged in the winter rains passing 20,000. Secretary-General Antonio Guterres urged Israel to swiftly remove all obstacles to humanitarian relief entering the Strip, and aid agencies warned of meningitis in the camps.",
      "UN News / WAFA"),
-    (6, "ASIA-PACIFIC", "Xi and Kim agree to deepen China-North Korea cooperation",
-     "China and North Korea agreed to tighten ties and deepen cooperation as Kim Jong Un's visit to Beijing wrapped up, Chinese state media reported. Kim crossed back into North Korea by special train after the summit, his first trip to the Chinese capital in years.",
-     "Manila Times / Xinhua via press"),
-    (7, "ASIA-PACIFIC", "India's RBI hikes rates 50bp to 6% to tame inflation",
-     "The Reserve Bank of India raised its policy repo rate by 50 basis points to 6 percent, in a 5-1 vote, its second increase in two months, as core inflation broadened. Governor Sanjay Malhotra said growth remains robust even as the bank leans harder against rising prices.",
-     "RBI / Jagran"),
-    (8, "EUROPE", "19 nations to step up boardings of Russia's shadow fleet",
-     "France, Britain and more than twenty partner nations agreed in Paris to intensify boardings, inspections and sanctions enforcement against Russia's sanctions-evading shadow fleet of oil tankers. The EU already lists about 670 suspected vessels; ministers also backed restricting Russia's imports of petroleum products from third countries.",
-     "Joint statement / Al Jazeera"),
-    (9, "AMERICAS", "Judge allows Trump to close, not demolish, Kennedy Center",
-     "A federal judge allowed President Trump to close Washington's Kennedy Center for a two-year renovation, but kept in place an earlier block on demolishing it or adding Trump's name to the facade. The performing-arts centre's board says the closure is needed after structural failures, including a partial ceiling collapse.",
-     "AP / Manila Times"),
-    (10, "AMERICAS", "Nvidia admits control failures as Trump defends Huang",
-     "Nvidia acknowledged failures in its export controls after a week of damaging headlines over chips reaching China, while President Trump publicly defended chief executive Jensen Huang and touted AI-driven jobs in Arizona. Huang faces continuing questions in the Senate over smuggled advanced chips.",
-     "AFP / Bloomberg"),
-    (11, "ASIA-PACIFIC", "Japan court recognises overseas same-sex marriage",
-     "A Japanese court recognised a same-sex marriage performed overseas, in a ruling campaigners called a step toward marriage equality in the only G7 nation that does not fully recognise same-sex unions. The decision adds to a run of mixed court rulings on the issue across Japan.",
-     "AFP / Manila Times"),
-    (12, "ASIA-PACIFIC", "Hong Kong activist Joshua Wong appeals 10-year sentence",
-     "Pro-democracy activist Joshua Wong filed an appeal against his ten-year prison sentence in Hong Kong, in one of the city's most closely watched national-security cases. Wong's lawyers argued the sentence was excessive; the appeal will be heard at a later date.",
-     "AFP / Jagran"),
-    (13, "WORLD", "Vatican report documents abuse of nuns and friars",
-     "A Vatican-commissioned report documented patterns of abuse of nuns and friars by superiors inside religious orders, the latest reckoning over abuse inside the Catholic Church. The report called for independent reporting channels and protection for those who come forward.",
-     "Vatican report / AP"),
-    (14, "EUROPE", "Ukraine hits Sverdlov explosives plant and 53rd Arsenal in Russia",
-     "Ukraine struck one of Russia's largest explosives producers, the Sverdlov plant, and other military-industrial targets in western and southern Russia overnight, President Zelenskiy said.", "Reuters"),
-    (15, "EUROPE", "Poland recommends ban on Russian athletes at events on its soil",
-     "Poland's sports ministry recommended that Russian athletes not be allowed at any sporting events held in the country, citing sabotage and airspace incursions.", "Reuters"),
-    (16, "EUROPE", "Europe moves to strengthen cybersecurity against AI threats",
-     "European officials called for stronger cybersecurity defences as AI-powered attacks grow, with new coordination measures discussed this week.", "AFP"),
-    (17, "ASIA-PACIFIC", "Russian spy sanctioned by UK is back living and working in Japan",
-     "A Russian intelligence operative sanctioned by Britain has returned to living and working in Japan, the Japan Times reported, raising questions for Tokyo.", "Japan Times"),
-    (18, "ASIA-PACIFIC", "Japan to slash GSDF personnel by 10,000 over 10 years",
-     "Japan plans to cut Ground Self-Defense Force personnel by 10,000 over the next decade as it reshapes its forces, the Japan Times reported.", "Japan Times"),
-    (19, "ASIA-PACIFIC", "China fired satellite weapon at missile in space test, reports say",
-     "China fired a satellite-based weapon at a missile in an unprecedented space test, according to reports carried by the Japan Times.", "Japan Times"),
-    (20, "ASIA-PACIFIC", "HK model's ex-husband and in-laws found guilty of her murder",
-     "The ex-husband and in-laws of a Hong Kong model were found guilty of her murder, in a case that shocked the city.", "AFP / Manila Times"),
-    (21, "ASIA-PACIFIC", "South Korea cuts ex-president's jail term over drone flights",
-     "A South Korean court reduced the former president's jail term connected to drone flights toward North Korea, the Manila Times reported.", "Manila Times"),
-    (22, "ASIA-PACIFIC", "Japan to scrap anime-promoting fund after heavy losses",
-     "Japan will wind down a government fund set up to promote anime overseas after it ran up heavy losses, reports said.", "Japan Times"),
-    (23, "ASIA-PACIFIC", "Botswana-born cheetah has 4 cubs at Kuno; India's total hits 66",
-     "A cheetah born in Botswana gave birth to four cubs at India's Kuno National Park, taking the country's cheetah count to 66.", "Jagran"),
-    (24, "ASIA-PACIFIC", "Gagan Narang takes over as Indian Olympic Association president",
-     "Olympic bronze medallist Gagan Narang began an unopposed four-year term as president of the Indian Olympic Association.", "Jagran"),
-    (25, "MIDDLE EAST", "Eisenkot nears forming government in Israel, reports say",
-     "Former military chief Gadi Eisenkot moved closer to forming a government in Israel after a former prime minister's rival move failed, local reports said.", "Manila Times"),
-    (26, "MIDDLE EAST", "Syria says it will not repay Assad-era debts to Russia, Iran",
-     "Syria's finance minister said Damascus will not pay debts to Russia and Iran that were acquired during the rule of former president Bashar al-Assad.", "Jagran"),
-    (27, "MIDDLE EAST", "Turkish vice president meets Iran's president in Tehran",
-     "Turkey's Vice President Cevdet Yilmaz met Iranian President Masoud Pezeshkian in Tehran, stressing diplomatic channels for a lasting resolution to the conflict.", "Yeni Safak"),
-    (28, "AFRICA", "UN condemns drone strike on humanitarian guesthouse in Sudan",
-     "The United Nations condemned a drone strike on a humanitarian guesthouse in Sudan, as the war's toll on aid operations deepened.", "UN News"),
-    (29, "AFRICA", "20+ countries meet in Cairo on Sudan as UAE leaves Quad",
-     "Diplomats from more than 20 countries and institutions met in Cairo to push Sudan's political process and a sustained humanitarian ceasefire, as the UAE announced its withdrawal from the Quad mechanism.", "EU / Yeni Safak"),
-    (30, "AMERICAS", "Four Texas deputies wounded, suspect dead in Houston standoff",
-     "Four sheriff's deputies were wounded and a suspect died after a standoff in the Houston area, authorities said.", "AP"),
-    (31, "AMERICAS", "Flu surges across the US on holiday shopping and gatherings",
-     "Influenza is surging across the United States, fuelled by holiday shopping and gatherings, health officials said.", "AP / Manila Times"),
-    (32, "AMERICAS", "Trump: Putin unlikely at Florida G20; Lavrov to lead Russia",
-     "President Trump said he did not think Vladimir Putin would attend this month's G20 summit in Florida; Russia said Foreign Minister Sergey Lavrov would lead its delegation.", "Reuters"),
-    (33, "AMERICAS", "Canada's Carney unveils climate plan, concedes targets will be missed",
-     "Prime Minister Mark Carney unveiled a new climate plan and said Canada will miss its emissions targets, drawing mixed reactions at home.", "Manila Times"),
-    (34, "WORLD", "Gukesh grinds out tough draw in Game 7 of world chess title fight",
-     "World champion D Gukesh played out a tough draw in Game 7 against Javokhir Sindarov as the world chess championship continued.", "FIDE / Chess.com"),
-    (35, "WORLD", "Spotify's 'faraway musical twin' has users hunting for each other",
-     "Spotify told users who their faraway musical twin is, and listeners immediately wanted to find them in real life, the AP reported.", "AP"),
-    (36, "EUROPE", "After 134 years, 'human zoo' dead return home from Paris",
-     "Six Indigenous people from South America who died in Paris's 19th-century 'human zoo' exhibitions are finally heading home after 134 years.", "Manila Times"),
+    (8, "WORLD", "El Niño strongest since 1950, WMO says",
+     "The UN weather agency says the current El Niño is the strongest since modern records began in 1950, with sea surface temperatures in the central equatorial Pacific forecast to average 3.7 degrees Celsius above normal between December and February. There is a near-100 percent chance it lasts through March, and 2027 is expected to be even warmer than 2026.",
+     "WMO / UN News"),
+    (9, "AFRICA", "Gunmen kill at least 50 in Nigeria's Plateau State villages",
+     "Responders told AFP on Saturday that more than 50 bodies had been recovered after gunmen raided five villages in Nigeria's Plateau State over Thursday and Friday. A community tally put the dead at 54, with one village, Gindin Akwati, losing at least 30. The state government and police confirmed the attacks but gave no toll.",
+     "AFP (Saturday reports)"),
+    (10, "AMERICAS", "Friday close: Nasdaq falls 2.37% in AI selloff",
+     "Wall Street's Friday session (4 December) closed sharply lower as a selloff in AI shares deepened, and the figures led Saturday's business pages: the Nasdaq lost 2.37 percent, the S&P 500 fell 1.47 percent and the Dow 0.77 percent. Nvidia dropped 7.8 percent after it delayed its quarterly filing and disclosed material weaknesses in internal controls, and the Wall Street Journal reported OpenAI was running nearly 20 percent under its internal revenue target.",
+     "Reuters / CNBC"),
+    (11, "AMERICAS", "Fort Hood shooter executed: US military's first execution in 65 years",
+     "The US military executed former Army psychiatrist Nidal Hasan by firing squad at Fort Hood, Texas; he was pronounced dead at 1:17 p.m. local time (19:17 GMT), the Army said. Fourteen volunteer soldiers formed the squad, four firing live rounds, and Reuters and Fox News reporters witnessed it. Hasan murdered 13 people at the base in 2009, and the Supreme Court had refused a second stay less than an hour earlier.",
+     "CNN / Al Jazeera"),
+    (12, "EUROPE", "19 nations to step up boardings of Russia's shadow fleet",
+     "Ministers from 19 countries, alongside the EU's diplomatic service, agreed in Paris to intensify boardings, inspections and sanctions enforcement against Russia's sanctions-evading shadow fleet of oil tankers, with France and Britain co-chairing. Ministers also backed restricting Russia's imports of petroleum products from third countries, widening the pressure beyond the tankers themselves.",
+     "Al Jazeera / Jagran"),
+    (13, "ASIA-PACIFIC", "Xi and Kim agree to deepen China-North Korea cooperation",
+     "China and North Korea announced an agreement to tighten ties and deepen cooperation as Kim Jong Un's Beijing visit wrapped up, state media on both sides reported on the day. The announcement, carried by the Manila Times' 5 December pages and Xinhua copy, was the visit's outcome; Kim's return home by special train had already been reported the day before.",
+     "Xinhua / state media"),
+    (14, "EUROPE", "France and Britain denounce a Kremlin fake-leader-call campaign",
+     "Paris and London clashed with Moscow over a fake exchange attributed to their leaders.", "Horizon"),
+    (15, "EUROPE", "21 more infant remains found at Tuam mother-and-baby home in Ireland",
+     "Investigators found 21 more infant remains at the Tuam site, deepening Ireland's reckoning.", "ASAS Press digest"),
+    (16, "EUROPE", "Poland recommends barring Russian athletes from events on its soil",
+     "The sports ministry cited sabotage and airspace incursions in recommending the ban.", "Reuters"),
+    (17, "EUROPE", "Greece takes its tax portal offline after a cyber-attack",
+     "The portal was down for nearly three hours on Saturday as officials responded to the attack on government systems.", "BBC"),
+    (18, "MIDDLE EAST", "Houthi missile hits a Saudi port pier, the evening wrap reports",
+     "The strike on the pier was reported as fighting around Yemen and Saudi Arabia continued.", "World News With Wisdom"),
+    (19, "AFRICA", "Ebola cases pass 12,500 with 6,166 deaths, Africa CDC says",
+     "The outbreak figures were updated as response teams worked to contain the spread.", "Africa CDC via wrap"),
+    (20, "AFRICA", "At least 23 migrants die off Tunisia's coast, including four children",
+     "The deaths were reported as another migrant boat disaster in the Mediterranean.", "Horizon"),
+    (21, "AFRICA", "Gambia polls close; first woman on the ballot awaits Sunday's count",
+     "Isatou Touray is the first woman to appear on a Gambian presidential ballot; results were due Sunday.", "World News With Wisdom"),
+    (22, "AFRICA", "South Sudan voter registration closes: 2,862,400 registered",
+     "The National Elections Commission's preliminary figures closed the roll on the day.", "NEC via evening wrap"),
+    (23, "ASIA-PACIFIC", "Seoul court cuts ex-president Yoon's sentence to 23 years",
+     "The ruling reduced the former South Korean president's jail term.", "World News With Wisdom"),
+    (24, "ASIA-PACIFIC", "Hong Kong activist Joshua Wong appeals his 10-year sentence",
+     "Wong's lawyers argue the national-security sentence is excessive; a hearing date is awaited.", "AFP"),
+    (25, "ASIA-PACIFIC", "Japan court recognises a same-sex marriage performed overseas",
+     "Campaigners called it a step toward marriage equality in the only G7 state without it.", "AFP"),
+    (26, "ASIA-PACIFIC", "China's Tianwen-2 samples asteroid Kamoʻoalewa",
+     "The probe sampled the smallest body ever attempted; the samples are due back in 2027.", "The News Observatory"),
+    (27, "AMERICAS", "Judge allows Kennedy Center closure but keeps demolition blocked",
+     "The two-year renovation may proceed; adding the president's name stays barred.", "AP"),
+    (28, "AMERICAS", "Trump grants a posthumous pardon to jazz singer Billie Holiday",
+     "The pardon, reported by the BBC, clears Holiday's 1947 drug-possession conviction.", "BBC"),
+    (29, "AMERICAS", "Mike Waltz named White House press secretary from 1 January",
+     "President Trump announced the former UN ambassador will take the podium in the new year.", "The News Observatory"),
+    (30, "AMERICAS", "Leaflets dropped over Havana call for elections in Cuba",
+     "A plane scattered the leaflets over the capital, the day's roundups reported.", "Horizon"),
+    (31, "WORLD", "HIV prevention drug lenacapavir reaches Zambia at about $40 a year",
+     "The twice-yearly injection is nearly 100 percent effective; Uganda and Zimbabwe are next.", "The News Observatory"),
+    (32, "AFRICA", "Drone strikes kill at least 35 civilians in Sudan's West Kordofan",
+     "Local officials said one strike hit a vehicle carrying families home from a wedding, killing 21; 14 more died at a tea-sellers' gathering.", "Darfur24"),
 ]
 
-# Verification badge for the scene stories (1-13), stated honestly:
-# CONFIRMED = two or more independent outlets; OFFICIAL = the
-# authority's own statement or document; REPORTED = single-source or
-# agency reporting; DATA = published figures / official data.
+# Verification badge for the scene stories (1-13), under the
+# fixed rule (round 4): CONFIRMED = two or more NAMED outlets
+# reporting with their own reporting; OFFICIAL = the news
+# itself is an authority's or a party's figure or statement,
+# with that authority named in the source line (the number of
+# carrying outlets is irrelevant); REPORTED = a single outlet;
+# DATA = official statistics or a data release.  The per-card
+# evidence is in the audit sheet.
 BADGES = {
-    1: "CONFIRMED", 2: "OFFICIAL", 3: "OFFICIAL", 4: "DATA",
-    5: "CONFIRMED", 6: "REPORTED", 7: "OFFICIAL", 8: "CONFIRMED",
-    9: "OFFICIAL", 10: "REPORTED", 11: "OFFICIAL", 12: "REPORTED",
+    1: "CONFIRMED", 2: "OFFICIAL", 3: "REPORTED", 4: "OFFICIAL",
+    5: "OFFICIAL", 6: "CONFIRMED", 7: "CONFIRMED", 8: "DATA",
+    9: "REPORTED", 10: "DATA", 11: "CONFIRMED", 12: "CONFIRMED",
     13: "OFFICIAL",
 }
 
-# Short two-line detail for the mid cards (4-13), cut from the full
-# paragraphs above so the cards read as articles, not headlines.
+# Short two-line detail for the mid cards (4-13).
 SHORT = {
-    4: "WMO: strongest since 1950; Pacific +3.7°C in December, near-100% chance it lasts through March.",
-    5: "Storms flooded Gaza's camps; a five-year-old died and 20,000+ tents were damaged, the UN said.",
-    6: "Kim's Beijing summit ends with a pledge to tighten ties; he went home by special train at dawn.",
-    7: "Repo rate up 50bp to 6% in a 5-1 vote, the second hike in two months, as core inflation broadens.",
-    8: "Paris deal: more boardings and inspections of shadow-fleet tankers; the EU lists about 670 ships.",
-    9: "Closure for a two-year renovation is allowed; demolition and adding Trump's name stay blocked.",
-    10: "Nvidia admits export-control failures after the China chips row; Trump defends CEO Jensen Huang.",
-    11: "A court recognised a same-sex marriage performed overseas, a step toward equality, campaigners say.",
-    12: "Wong's lawyers call his ten-year national-security sentence excessive; a hearing date is awaited.",
-    13: "The Vatican-commissioned report documents abuse of nuns and friars and urges independent channels.",
+    4: "Police toll: 62 dead, 69 injured, 11,000+ evacuated; Wamena alone recorded 39 of the deaths.",
+    5: "Five personnel died in the munitions blast; officials say there is no radiation risk.",
+    6: "The pilot was rescued in good condition; investigators have not ruled out a missile or friendly fire.",
+    7: "A five-year-old died in the floods; the running total of damaged tents has passed 20,000.",
+    8: "WMO: strongest since 1950; Pacific forecast to average +3.7°C above normal, December to February.",
+    9: "Raids over Thu-Fri; responders told AFP on Saturday that 50+ bodies were recovered in five villages.",
+    10: "Nasdaq -2.37%, S&P -1.47%, Dow -0.77%; Nvidia -7.8% on its delayed filing and control failures.",
+    11: "Executed by firing squad at 1:17 p.m. local (19:17 GMT); 14 volunteers, four firing live rounds (US Army).",
+    12: "Paris deal: more boardings and inspections of shadow-fleet tankers, plus curbs on oil-product imports.",
+    13: "The cooperation agreement was announced on the day as the Beijing visit wrapped up (state media).",
 }
 
 # One-line significance note for the three lead stories.
 WHY = {
-    1: "A fifth winter of strikes reaches the capital's embassies and power grid.",
-    2: "Indonesia's worst Papua violence in years, lit by a dormitory attack and false reports.",
-    3: "A fatal blast inside Russia's closed nuclear research city, with safety questions open.",
+    1: "One day of strikes reaches a strategic dam and the capital's power grid.",
+    2: "An ordinary Friday-evening road, a tunnel, and a fire that trapped everyone inside.",
+    3: "A foreign-owned strategic mine becomes a battlefield, with three nations' dead.",
 }
 
-# The day in six numbers: (value, caption)
+# The day in six numbers: (value, caption).  Cross-checked against
+# the cards: 12+ (story 1), 26 (story 2), 62 (story 4),
+# +3.7°C (story 8, a seasonal forecast), 50+ (story 9),
+# -2.37% (story 10).
 BIG_NUMBERS = [
-    ("25", "killed in Kyiv strikes"),
-    ("62", "dead in Papua riots"),
-    ("+3.7°C", "Pacific El Niño anomaly"),
-    ("6%", "India's new repo rate"),
-    ("19+", "nations vs shadow fleet"),
-    ("11,000+", "evacuated in Papua"),
+    ("12+", "killed in Ukraine strikes"),
+    ("26", "dead in Fujian tunnel fire"),
+    ("62+", "dead in Papua riots"),
+    ("+3.7°C", "Pacific El Niño forecast"),
+    ("50+", "killed in Plateau attacks"),
+    ("-2.37%", "Nasdaq, Friday's close"),
 ]
 
 REGIONS = [
@@ -151,42 +155,45 @@ REGIONS = [
 
 # Map pins: story number -> (longitude, latitude, short place name)
 PINS = {
-    1: (30.5, 50.4, "Kyiv"), 2: (138.9, -4.1, "Papua"),
-    3: (43.3, 54.9, "Sarov"), 4: (-150.0, 0.0, "Pacific"),
-    5: (34.3, 31.4, "Gaza"), 6: (116.4, 39.9, "Beijing"),
-    7: (77.2, 28.6, "Delhi"), 8: (2.3, 48.9, "Paris"),
-    9: (-77.0, 38.9, "Washington"), 10: (-121.9, 37.4, "Silicon Valley"),
-    11: (139.7, 35.7, "Tokyo"), 12: (114.2, 22.3, "Hong Kong"),
-    13: (12.5, 41.9, "Vatican"), 14: (44.0, 56.3, "Nizhny Novgorod"),
-    15: (21.0, 52.2, "Warsaw"), 16: (4.9, 52.4, "Amsterdam"),
-    17: (139.7, 35.7, "Tokyo"), 18: (138.3, 36.2, "Honshu"),
-    19: (110.0, 30.0, "in orbit"), 20: (114.2, 22.3, "Hong Kong"),
-    21: (127.0, 37.5, "Seoul"), 22: (139.7, 35.7, "Tokyo"),
-    23: (77.6, 25.9, "Kuno"), 24: (77.2, 28.6, "Delhi"),
-    25: (34.9, 32.1, "Tel Aviv"), 26: (36.3, 33.5, "Damascus"),
-    27: (51.4, 35.7, "Tehran"), 28: (30.2, 15.6, "Khartoum"),
-    29: (31.2, 30.0, "Cairo"), 30: (-95.4, 29.8, "Houston"),
-    31: (-98.0, 39.0, "United States"), 32: (-81.7, 25.8, "Florida"),
-    33: (-75.7, 45.4, "Ottawa"), 34: (6.1, 46.2, "Geneva"),
-    35: (-74.0, 40.7, "New York"), 36: (2.3, 48.9, "Paris"),
+    1: (30.5, 50.4, "Kyiv"), 2: (117.9, 26.1, "Fujian"),
+    3: (66.9, 29.6, "Reko Diq"), 4: (138.9, -4.1, "Papua"),
+    5: (43.3, 54.9, "Sarov"), 6: (56.4, 26.6, "Hormuz"),
+    7: (34.3, 31.4, "Gaza"), 8: (-150.0, 0.0, "Pacific"),
+    9: (9.5, 9.9, "Plateau"), 10: (-74.0, 40.7, "New York"),
+    11: (-97.8, 31.1, "Fort Hood"), 12: (2.3, 48.9, "Paris"),
+    13: (116.4, 39.9, "Beijing"), 14: (2.3, 48.9, "Paris"),
+    15: (-8.7, 53.3, "Tuam"), 16: (21.0, 52.2, "Warsaw"),
+    17: (23.7, 37.9, "Athens"), 18: (42.7, 15.6, "Yemen coast"),
+    19: (22.0, 8.0, "Central Africa"), 20: (10.2, 36.8, "Tunis"),
+    21: (-15.4, 13.2, "Banjul"), 22: (30.2, 7.9, "Juba"),
+    23: (127.0, 37.5, "Seoul"), 24: (114.2, 22.3, "Hong Kong"),
+    25: (139.7, 35.7, "Tokyo"), 26: (105.0, 32.0, "deep space"),
+    27: (-77.0, 38.9, "Washington"), 28: (-77.0, 38.9, "Washington"),
+    29: (-77.0, 38.9, "Washington"), 30: (-82.4, 23.1, "Havana"),
+    31: (28.3, -15.4, "Lusaka"), 32: (29.5, 12.8, "West Kordofan"),
 }
 
-# The day in UTC, approximate markers from the day's reporting.
+# The day in UTC: when each story led the reporting cycle.
+# Grounds per slot are in the audit sheet (the execution slot is
+# its actual time, 19:17 GMT; the Fujian slot is the 16:37Z
+# report of the confirmed toll, drawn at 17Z; Gambia's polls
+# closed at 17:00 UTC, so the two 17Z slots share the hour and
+# the drawing offsets their dots).
 TIMELINE = [
-    ("00Z", "Asia wakes: Papua toll, RBI"),
+    ("00Z", "Papua toll mounts"),
     ("03Z", "Sarov blast reports"),
-    ("06Z", "El Niño warnings roll"),
-    ("09Z", "Paris fleet fallout"),
+    ("06Z", "Hormuz: F-16 pilot safe"),
+    ("09Z", "Paris fleet deal lands"),
     ("12Z", "Gaza flood toll rises"),
-    ("15Z", "Kennedy Center ruling"),
-    ("18Z", "G20: Lavrov, not Putin"),
-    ("21Z", "US flu + Texas standoff"),
+    ("17Z", "Fujian toll reported"),
+    ("17Z", "Gambia polls close"),
+    ("19Z", "Fort Hood execution"),
 ]
 
 # Checked and left out, with the reason (date discipline).
 EXCLUDED = [
-    "OSCE ministerial in Lugano - opened 3 Dec, no new 5 Dec development",
-    "Nobel Peace Centre chief's ouster - announced 3 Dec",
-    "Bitcoin's near-14% tumble - 4 Dec market close, not 5 Dec",
+    "Vatican abuse report - published 4 Dec, no new 5 Dec development",
+    "OSCE ministerial in Lugano - opened 3 Dec",
     "Seoul's record 2027 budget vote - passed 4 Dec",
+    "Chess Game 7 draw - played 4 Dec, no 5 Dec result",
 ]

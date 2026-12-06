@@ -8,12 +8,12 @@ An entry for the make.fun bounty **news-image-20261205** — "Sum up
 5 December's world news in one image".
 
 `entry.png` is a single 1024×1024 image that sums up the world news
-reported on Saturday 5 December 2026: 36 sourced stories across six
+reported on Saturday 5 December 2026: 32 sourced stories across six
 regions, a strip of the day's big numbers, thirteen scene cards in
 story order (the top three with a WHY IT MATTERS line, every scene
 card with an article paragraph and a verification badge), the
-remaining 23 stories as sourced briefs, a world map with numbered
-pins for all 36 stories, a UTC timeline of the day, and a
+remaining 19 stories as sourced briefs, a world map with numbered
+pins for all 32 stories, a UTC timeline of the day, and a
 checked-and-excluded box showing the date discipline behind the
 selection.
 
@@ -22,7 +22,7 @@ selection.
 - `day_data.py` — the day's stories: headline, what happened, the
   verification badges, the big numbers, the map pins and the
   outlets each item was checked against.
-- `land_data.py` — coastline rings (Natural Earth 110m, simplified
+- `land_data.py` — coastline rings (Natural Earth 50m, simplified
   and packed into half-degree grid strings by
   `build_land_data.py`) that the map is drawn from.
 - `picture.py` — draws the whole image with Pillow: masthead,
